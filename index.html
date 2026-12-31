@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haryashwa Singh Thakore</title>
+<meta name="description" content="From Brief to Boardroom: a corporate lawyer's move into business, Haryashwa Singh Thakore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Display&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VERSION B — "Brief to Boardroom". Two worlds in one hero: legal paper on one side, a business deck on the other, with a drag handle between them. */
+:root{
+  --paper:#f3ecdf; --paper2:#e9dfcc; --ink-l:#1f1a14; --red:#9b2c22; --muted-l:#6d6253;
+  --navy:#0b1426; --navy2:#111d36; --ink-b:#eef2fb; --lime:#c6f36b; --blue:#5b8cff; --muted-b:#93a0bd;
+  --caslon:"Libre Caslon Text", Georgia, serif; --caslonD:"Libre Caslon Display", Georgia, serif;
+  --grot:"Space Grotesk", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink-l);font:400 17px/1.65 var(--grot);overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;font:600 15px/1 var(--grot);text-decoration:none;border-radius:4px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:var(--lime);color:var(--navy)}
+.btn.ghost-b{border:1px solid #33415f;color:var(--ink-b)}
+.btn.ink{background:var(--ink-l);color:var(--paper)}
+.btn.ghost-l{border:1px solid var(--ink-l);color:var(--ink-l)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;mix-blend-mode:difference;color:#fff}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.nav a{color:inherit;text-decoration:none}
+/* past the hero: solid bar, paper on the law half, navy on the business half */
+.nav.solid{mix-blend-mode:normal;background:var(--paper);color:var(--ink-l);box-shadow:0 1px 0 rgba(31,26,20,.14);transition:background .3s,color .3s}
+.nav.solid.navy{background:var(--navy);color:var(--ink-b);box-shadow:0 1px 0 #2a3858}
+.nav .nm{font:400 20px/1 var(--caslonD)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:720px){.nav ul li:not(:last-child){display:none}}
+
+/* ===== HERO: split with drag handle ===== */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;user-select:none;touch-action:pan-y;--split:50%}
+.pane{position:absolute;inset:0}
+/* LAW side (full, underneath) */
+.law{background:var(--paper);color:var(--ink-l);
+  background-image:linear-gradient(90deg,transparent 0 clamp(40px,7vw,96px),rgba(155,44,34,.5) clamp(40px,7vw,96px) calc(clamp(40px,7vw,96px) + 1px),transparent 0),repeating-linear-gradient(180deg,transparent 0 33px,rgba(31,26,20,.07) 33px 34px)}
+/* BIZ side (on top, clipped from left at --split) */
+.biz{background:var(--navy);color:var(--ink-b);clip-path:inset(0 0 0 var(--split));
+  background-image:linear-gradient(rgba(91,140,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(91,140,255,.08) 1px,transparent 1px);background-size:44px 44px}
+.pane .inner{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,28vw) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center;padding:116px clamp(16px,3vw,48px) 50px}
+.law .text{grid-column:1;max-width:460px;justify-self:end;padding-left:clamp(40px,5vw,60px)}
+.pane .photo{grid-column:2;grid-row:1;margin:0;width:100%;aspect-ratio:3/4;border-radius:200px 200px 12px 12px;overflow:hidden}
+.pane .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.law .photo{box-shadow:0 0 0 1px rgba(31,26,20,.3),0 0 0 10px var(--paper),0 0 0 11px rgba(31,26,20,.3)}
+.law .photo img{filter:grayscale(1) contrast(1.15) sepia(.2)}
+.biz .photo{position:relative}
+.biz .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--navy) 0 13.5%,transparent 26%)}
+.biz .photo{box-shadow:0 0 0 1px #2a3858,0 0 0 10px var(--navy),0 0 0 11px rgba(198,243,107,.5),0 30px 80px -20px rgba(91,140,255,.5)}
+.law .court{font:400 13px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.law h1{font:400 clamp(44px,min(5.7vw,9svh),88px)/.98 var(--caslonD);margin:18px 0 10px}
+.law h1 i{font-family:var(--caslon)}
+.law .vs{font:italic 400 clamp(18px,2vw,24px)/1.4 var(--caslon);color:var(--muted-l)}
+.law ol{margin:26px 0 0;padding-left:0;list-style:none;counter-reset:c;font:400 16px/1.6 var(--caslon)}
+.law ol li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;margin:6px 0}
+.law ol li::before{content:counter(c) ".";color:var(--red);font-weight:700}
+.stamp{position:absolute;left:calc(75% + 7vw);top:calc(50% + 33px);width:clamp(180px,18vw,260px);aspect-ratio:1;border-radius:50%;border:3px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;transform:translate(-50%,-50%) rotate(-14deg);font:600 clamp(12px,1.1vw,15px)/1.35 var(--mono);letter-spacing:.12em;opacity:.8;padding:20px}
+.stamp b{display:block;font:400 clamp(28px,2.8vw,40px)/1 var(--caslonD);letter-spacing:0;margin:6px 0}
+
+.biz .text{grid-column:3;grid-row:1;max-width:480px}
+.biz .tag{display:inline-flex;gap:8px;align-items:center;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.biz .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.biz h1{font:700 clamp(44px,min(6.4vw,9svh),92px)/.95 var(--grot);letter-spacing:-.035em;margin:18px 0 12px}
+.biz h1 em{font-style:normal;color:var(--lime)}
+.biz .vs{color:var(--muted-b);font-size:clamp(17px,1.8vw,20px)}
+.biz .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chips{grid-column:2;grid-row:1;position:relative;width:100%;aspect-ratio:3/4;pointer-events:none}
+.chip{position:absolute;background:rgba(17,29,54,.9);backdrop-filter:blur(8px);border:1px solid #2a3858;border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted-b);box-shadow:0 20px 40px -16px #000;animation:float 6s ease-in-out infinite}
+.chip b{display:block;font:700 24px/1 var(--grot);color:var(--ink-b);letter-spacing:-.02em}
+.chip b.l{color:var(--lime)}
+.chip.c1{top:8%;right:-12%}.chip.c2{top:46%;right:-16%;animation-delay:-2s}.chip.c3{bottom:6%;right:-10%;animation-delay:-4s}
+@media(max-width:1180px){.chip{display:none}}
+.chip svg{display:block;margin-top:6px}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* handle */
+.handle{position:absolute;top:0;bottom:0;left:var(--split);width:0;z-index:5}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:linear-gradient(var(--red),var(--lime))}
+.handle button{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:#fff;color:var(--ink-l);font:600 11px/1.1 var(--mono);letter-spacing:.06em;cursor:ew-resize;box-shadow:0 10px 30px rgba(0,0,0,.35);display:grid;place-items:center}
+.handle button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.labels{position:absolute;top:84px;left:0;right:0;z-index:4;display:flex;justify-content:space-between;padding:0 clamp(16px,3vw,48px) 0 clamp(56px,8vw,110px);pointer-events:none}
+.labels span{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border-radius:3px}
+.labels span:first-child{background:var(--red);color:var(--paper)}
+.labels span:last-child{background:var(--lime);color:var(--navy)}
+@media(max-width:860px){
+  .pane .inner{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:22px;padding:124px 20px 80px 48px}
+  .pane .photo,.chips{grid-column:1;grid-row:1;width:min(42vw,200px);justify-self:start}
+  .law .text,.biz .text{grid-column:1;grid-row:2;justify-self:start;padding-left:0}
+  .chip{display:none}
+  .law h1,.biz h1{font-size:clamp(38px,11vw,56px)}
+  .handle button{top:auto;bottom:70px;transform:translate(-50%,0)}
+  .stamp{display:none}
+  .law ol{display:none}
+}
+
+/* ===== translation table ===== */
+.translate{background:var(--paper);padding:clamp(80px,11vw,140px) 0}
+.kicker{color:var(--red)}
+h2.big{font:400 clamp(38px,5.6vw,76px)/1 var(--caslonD);margin:14px 0 0;max-width:16ch}
+h2.big em{font-family:var(--caslon);font-style:italic;color:var(--red)}
+.ttable{margin-top:54px;border-top:2px solid var(--ink-l)}
+.trow{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;border-bottom:1px solid #cbbfa9;padding:22px 0;gap:10px}
+.trow .from{font:400 clamp(20px,2.3vw,28px)/1.2 var(--caslon)}
+.trow .from small,.trow .to small{display:block;font:400 14px/1.5 var(--grot);color:var(--muted-l);margin-top:4px}
+.trow .arr{text-align:center;color:var(--red);font-size:26px;transition:transform .4s}
+.trow .to{font:600 clamp(20px,2.3vw,28px)/1.2 var(--grot);letter-spacing:-.02em}
+.trow:hover .arr{transform:translateX(8px)}
+.thead{display:grid;grid-template-columns:1fr 80px 1fr;padding:14px 0;gap:10px}
+@media(max-width:700px){.trow,.thead{grid-template-columns:1fr}.trow .arr{text-align:left;transform:rotate(90deg);width:26px}.thead span:nth-child(2){display:none}}
+
+/* ===== timeline: paper fades to navy as you scroll ===== */
+.journey{background:linear-gradient(180deg,var(--paper) 0,var(--paper2) var(--fadeA,58%),var(--navy2) var(--fadeB,68%),var(--navy) 100%);padding:clamp(80px,10vw,130px) 0;position:relative}
+.journey h2.big{color:var(--ink-l)}
+.tl{position:relative;margin-top:60px;padding-left:40px}
+.tl::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;background:linear-gradient(var(--red),var(--blue) 60%,var(--lime))}
+.tl .step{position:relative;margin-bottom:46px;max-width:640px;opacity:0;transform:translateX(-20px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.tl .step.in{opacity:1;transform:none}
+.tl .step::before{content:"";position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--c,var(--red));box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+.tl .yr{font:500 13px/1 var(--mono);letter-spacing:.14em;color:var(--c,var(--red))}
+.tl h3{font:600 26px/1.15 var(--grot);margin:8px 0 6px;letter-spacing:-.02em}
+.tl p{margin:0;opacity:.75}
+.tl .step.lawstep h3{font:400 28px/1.15 var(--caslon)}
+.tl .step.dark{color:var(--ink-b)}
+.tl .step.lawstep:has(+ .dark){margin-bottom:170px}
+.tl .step:nth-child(odd){margin-left:0}
+@media(min-width:900px){.tl{padding-left:0}.tl::before{left:50%}.tl .step{width:44%}.tl .step:nth-child(even){margin-left:56%}.tl .step:nth-child(odd)::before{left:auto;right:calc(-13.6% - 8px)}.tl .step:nth-child(even)::before{left:calc(-13.6% - 8px)}.tl .step:nth-child(odd){text-align:right}}
+
+/* ===== exhibits ===== */
+.exhibits{background:var(--navy);color:var(--ink-b);padding:clamp(60px,9vw,120px) 0}
+.exhibits h2.big{color:var(--ink-b);font-family:var(--grot);font-weight:700;letter-spacing:-.035em}
+.exhibits h2.big em{font-family:var(--grot);font-style:normal;color:var(--lime)}
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.ex{position:relative;background:var(--paper);color:var(--ink-l);border-radius:4px 14px 14px 14px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .35s, box-shadow .35s;min-height:380px}
+.ex::before{content:attr(data-ex);position:absolute;top:-26px;left:0;height:26px;padding:6px 14px;border-radius:8px 8px 0 0;background:var(--paper);font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.ex:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 50px -20px #000}
+.ex img{aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid #d4c8b2}
+.ex img.logo{object-fit:contain;background:#fff;padding:16px}
+.ex h3{font:400 24px/1.15 var(--caslon);margin:0}
+.ex p{margin:0;font-size:15px;color:var(--muted-l)}
+.ex .verdict{margin-top:auto;padding-top:12px;border-top:1px dashed #b9ac94;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ex .verdict span{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.ex .verdict b{font:700 22px/1 var(--grot);letter-spacing:-.02em}
+@media(max-width:900px){.ex-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ex-grid{grid-template-columns:1fr;gap:44px}}
+
+/* closing */
+.closing{background:var(--navy);color:var(--ink-b);padding:0 0 clamp(80px,10vw,120px)}
+.closing .box{border:1px solid #2a3858;border-radius:18px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end;background:linear-gradient(135deg,#13213f,#0b1426)}
+.closing h2{font:700 clamp(36px,5vw,64px)/1 var(--grot);letter-spacing:-.035em;margin:12px 0 0}
+.closing h2 em{font:italic 400 1em var(--caslon);color:var(--lime);letter-spacing:0}
+.closing .cta{display:flex;flex-direction:column;gap:12px}
+@media(max-width:760px){.closing .box{grid-template-columns:1fr}}
+footer{background:var(--navy);color:var(--muted-b);font:500 12px/1.6 var(--mono);letter-spacing:.08em;padding:0 0 30px}
+.vtag{position:fixed;left:16px;bottom:16px;z-index:60;font:500 11px/1 var(--mono);letter-spacing:.12em;padding:9px 12px;border-radius:999px;background:var(--red);color:var(--paper);text-decoration:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.tl .step{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap"><a class="nm" href="#top">H. S. Thakore</a><ul><li><a href="#translate">The switch</a></li><li><a href="#journey">Journey</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero" id="top" aria-label="Haryashwa Singh Thakore, from lawyer to business">
+  <div class="labels" aria-hidden="true"><span>Then · The Lawyer</span><span>Now · The Operator</span></div>
+
+  <div class="pane law">
+    <div class="inner">
+      <div class="text">
+        <div class="court">In the matter of · 2019 – 2026</div>
+        <h1>Haryashwa Singh <i>Thakore</i></h1>
+        <p class="vs">Advocate. Bar Council of Maharashtra &amp; Goa. Associate, Cyril Amarchand Mangaldas.</p>
+        <ol>
+          <li>Diligenced ₹2,200 Cr of deals.</li>
+          <li>Advised IFC on ₹1,300 Cr of investments.</li>
+          <li>Appeared before SEBI.</li>
+        </ol>
+      </div>
+      <figure class="photo"><img src="assets/me/headshot.jpg" alt="Haryashwa Singh Thakore"></figure>
+    </div>
+    <div class="stamp" aria-hidden="true"><div>Admitted<b>Advocate</b>Maharashtra &amp; Goa</div></div>
+  </div>
+
+  <div class="pane biz">
+    <div class="inner">
+      <div class="text">
+        <span class="tag">MBA · Masters' Union · 2026</span>
+        <h1>I read the fine print. <em>Now I write the plan.</em></h1>
+        <p class="vs">A corporate lawyer turned business operator. Strategy, growth and operations, with the numbers behind it.</p>
+        <div class="cta">
+          <a class="btn lime" href="https://calendly.com/haryashwasingh-thakore2027-mastersunion/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+          <a class="btn ghost-b" href="#exhibits">See the exhibits</a>
+        </div>
+      </div>
+      <figure class="photo" aria-hidden="true"><img src="assets/me/executive.jpg" alt=""></figure>
+      <div class="chips" aria-hidden="true">
+        <div class="chip c1"><b class="l">11 / 369</b>BCG interview shortlist</div>
+        <div class="chip c2"><b>2nd / 46</b>WOW! Masala
+          <svg width="110" height="30" viewBox="0 0 110 30"><polyline points="0,26 20,22 38,24 56,14 74,16 92,6 110,3" fill="none" stroke="#c6f36b" stroke-width="2"/></svg></div>
+        <div class="chip c3"><b>₹50k+</b>Sunday Theory, 4 weeks</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="handle" id="handle"><button type="button" id="knob" aria-label="Drag to compare lawyer and MBA. Use arrow keys." role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">◀ ▶</button></div>
+  <div class="hint">Drag to switch: law ◀ ▶ business</div>
+</header>
+
+<main>
+<section class="translate" id="translate"><div class="wrap">
+  <div class="mono kicker">Exhibit 0 · The switch</div>
+  <h2 class="big">What the law taught me, <em>translated</em> for business.</h2>
+  <div class="ttable">
+    <div class="thead mono"><span>In a law firm</span><span></span><span>In a business</span></div>
+    <div class="trow"><div class="from">Due diligence<small>₹2,200 Cr of deals reviewed for risk</small></div><div class="arr">→</div><div class="to">Market diligence<small>Reconciling Perfora's funnel from raw data</small></div></div>
+    <div class="trow"><div class="from">Drafting SHAs &amp; SPAs<small>₹1,650 Cr post-closing disputes prevented</small></div><div class="arr">→</div><div class="to">Structuring the deal<small>Unit economics and a five-year P&amp;L for WOW! Masala</small></div></div>
+    <div class="trow"><div class="from">Arguing before SEBI<small>₹20 Cr+ penalties defended</small></div><div class="arr">→</div><div class="to">Pitching to the CEO<small>1st Runner-Up, 2nd of 46</small></div></div>
+    <div class="trow"><div class="from">Negotiating terms<small>Equipment sale, power-plant assets</small></div><div class="arr">→</div><div class="to">Negotiating vendors<small>10+ vendors to 2 partners, 30% lower cost</small></div></div>
+  </div>
+</div></section>
+
+<section class="journey" id="journey"><div class="wrap">
+  <div class="mono kicker">The record</div>
+  <h2 class="big">From the Bar to the <em>boardroom.</em></h2>
+  <div class="tl">
+    <div class="step lawstep"><div class="yr">2019</div><h3>Government Law College, Mumbai</h3><p>B.L.S. LL.B., CGPA 8.17. Ran recruitment for 400+ students.</p></div>
+    <div class="step lawstep"><div class="yr">2022 – 23</div><h3>AZB, Trilegal, CAM</h3><p>Internships at three Tier-1 firms; pre-placement offer from CAM.</p></div>
+    <div class="step lawstep"><div class="yr">2024 – 26</div><h3>Associate, Cyril Amarchand Mangaldas</h3><p>General corporate, securities litigation, banking and finance.</p></div>
+    <div class="step dark" style="--c:#5b8cff"><div class="yr">2026</div><h3>Masters' Union, Gurugram</h3><p>PGP in Technology and Business Management, 25% merit scholarship.</p></div>
+    <div class="step dark" style="--c:#c6f36b"><div class="yr">Now</div><h3>Founder, strategist, operator</h3><p>Sunday Theory, WOW! Masala, Perfora, goSTOPS, Dohful. BCG shortlist.</p></div>
+  </div>
+</div></section>
+
+<section class="exhibits" id="exhibits"><div class="wrap">
+  <div class="mono" style="color:var(--lime)">Exhibits</div>
+  <h2 class="big">Six cases. <em>Six verdicts.</em></h2>
+  <div class="ex-grid">
+    <article class="ex" data-ex="Exhibit A"><img class="logo" src="assets/logos/worked-with/cam.png" alt="CAM logo" loading="lazy"><h3>Corporate &amp; SEBI practice at CAM</h3><p>Equity and debt deals for IFC, TVS, Signature Global; SEBI matters for Suzlon, Kotak, JM Financial.</p><div class="verdict"><span>Verdict</span><b>₹2,200 Cr</b></div></article>
+    <article class="ex" data-ex="Exhibit B"><img src="assets/projects/wow-masala/slide-1.jpg" alt="WOW! Masala" loading="lazy"><h3>WOW! Masala for Wow! Momo</h3><p>A ₹99 Timur Chaat Shaker leading a new spice category.</p><div class="verdict"><span>Verdict</span><b>2nd of 46</b></div></article>
+    <article class="ex" data-ex="Exhibit C"><img src="assets/projects/perfora/slide-1.jpg" alt="Perfora" loading="lazy"><h3>Perfora: fix first, grow next</h3><p>Two leaks found: 20% RTO and 4.5% repeat. Spend released behind a gate.</p><div class="verdict"><span>Modelled</span><b>₹2.7→6.0 Cr</b></div></article>
+    <article class="ex" data-ex="Exhibit D"><img src="assets/projects/gostops/slide-1.jpg" alt="goSTOPS goBEYOND" loading="lazy"><h3>goBEYOND for goSTOPS</h3><p>A curated itinerary on top of the bed for the slow quarter.</p><div class="verdict"><span>Verdict</span><b>14 of 92</b></div></article>
+    <article class="ex" data-ex="Exhibit E"><img src="assets/projects/dohful/slide-01.jpg" alt="Dohful" loading="lazy"><h3>Dohful café counter</h3><p>24 to 40 customers an hour; Cold Brew run-outs 63% to 31%.</p><div class="verdict"><span>Modelled</span><b>+₹3.06 L/yr</b></div></article>
+    <article class="ex" data-ex="Exhibit F"><img src="assets/projects/sunday-theory/stall.jpg" alt="Sunday Theory stall" loading="lazy" style="object-position:50% 11%"><h3>The Sunday Theory Co.</h3><p>Co-founded a ceramics brand; 40% offline margins.</p><div class="verdict"><span>Verdict</span><b>₹50k+</b></div></article>
+  </div>
+</div></section>
+
+<section class="closing" id="contact"><div class="wrap"><div class="box">
+  <div><div class="mono" style="color:var(--lime)">Closing argument</div><h2>Have a business problem? <em>I'll take the brief.</em></h2></div>
+  <div class="cta">
+    <a class="btn lime" href="https://calendly.com/haryashwasingh-thakore2027-mastersunion/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
+    <a class="btn ghost-b" href="mailto:haryashwasingh.thakore2027@mastersunion.org">Email me</a>
+    <a class="btn ghost-b" href="assets/docs/Haryashwa-Singh-Thakore-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+  </div>
+</div></div></section>
+</main>
+<footer><div class="wrap">© Haryashwa Singh Thakore · Gurugram</div></footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero=document.querySelector('.hero'), knob=document.getElementById('knob'), drag=false, val=50;
+  function set(v){ val=Math.max(4,Math.min(96,v)); hero.style.setProperty('--split',val+'%'); knob.setAttribute('aria-valuenow',Math.round(val)); }
+  function fromX(x){ var r=hero.getBoundingClientRect(); set((x-r.left)/r.width*100); }
+  hero.addEventListener('pointerdown',function(e){ if(e.target.closest('a')) return; drag=true; hero.setPointerCapture(e.pointerId); fromX(e.clientX); });
+  hero.addEventListener('pointermove',function(e){ if(drag) fromX(e.clientX); });
+  hero.addEventListener('pointerup',function(){ drag=false; });
+  knob.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){set(val-5);e.preventDefault();} if(e.key==='ArrowRight'){set(val+5);e.preventDefault();} });
+  // intro: start on the law side, sweep to business
+  if(!reduce){ var target=innerWidth<860?10:50; set(96); var t0=null; function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1800,1), e=1-Math.pow(1-p,3); if(!drag) set(96-(96-target)*e); if(p<1) requestAnimationFrame(step);} setTimeout(function(){requestAnimationFrame(step);},700); setTimeout(function(){ if(!drag && !t0) set(target); },3200); } else set(innerWidth<860?10:50);
+  // menu bar: see-through over the hero, solid after it
+  var nav=document.querySelector('.nav'), journey=document.getElementById('journey');
+  // timeline background turns navy in the gap between the last law step and the first business step
+  function fade(){ var top=journey.getBoundingClientRect().top, d=journey.querySelector('.step.dark'), l=d.previousElementSibling;
+    fadeMid=(l.getBoundingClientRect().bottom+d.getBoundingClientRect().top)/2-top;
+    journey.style.setProperty('--fadeA',(l.getBoundingClientRect().bottom-top+10)+'px');
+    journey.style.setProperty('--fadeB',(d.getBoundingClientRect().top-top-15)+'px'); }
+  var fadeMid=0;
+  function bar(){ var h=nav.offsetHeight, j=journey.getBoundingClientRect();
+    nav.classList.toggle('solid',hero.getBoundingClientRect().bottom<=h);
+    nav.classList.toggle('navy',j.top+fadeMid<=h); }
+  addEventListener('scroll',bar,{passive:true}); addEventListener('resize',function(){fade();bar();}); fade(); bar();
+  new ResizeObserver(function(){fade();bar();}).observe(journey);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.3});
+  document.querySelectorAll('.tl .step').forEach(function(s){io.observe(s);});
+})();
+</script>
+</body>
+</html>
